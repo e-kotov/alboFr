@@ -10,6 +10,9 @@
 <url><loc>https://e-kotov.github.io/alboFr/reference/build_geojson_full.html</loc></url>
 <url><loc>https://e-kotov.github.io/alboFr/reference/fix_brackets_iterative.html</loc></url>
 <url><loc>https://e-kotov.github.io/alboFr/reference/get_tiger_mosquito_colonisation_in_france.html</loc></url>
+<url><loc>https://e-kotov.github.io/alboFr/reference/get_tiger_mosquito_colonisation_metadata.html</loc></url>
+<url><loc>https://e-kotov.github.io/alboFr/reference/get_tiger_mosquito_dataset_hash.html</loc></url>
+<url><loc>https://e-kotov.github.io/alboFr/reference/get_tiger_mosquito_feature_hashes.html</loc></url>
 <url><loc>https://e-kotov.github.io/alboFr/reference/index.html</loc></url>
 <url><loc>https://e-kotov.github.io/alboFr/reference/js_coords_to_geojson.html</loc></url>
 </urlset>
