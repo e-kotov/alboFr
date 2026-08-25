@@ -42,8 +42,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="albofr-0009000">alboFr 0.0.0.9000<a class="anchor" aria-label="anchor" href="#albofr-0009000"></a></h2>
-<ul><li><p>Added helpers to extract source metadata and compute canonical hashes for tiger mosquito GeoJSON data.</p></li>
-<li><p>Initial CRAN submission.</p></li>
+<ul><li>
+<code>canonicalise_json()</code> and <code><a href="../reference/get_tiger_mosquito_dataset_hash.html">get_tiger_mosquito_dataset_hash()</a></code> now use <code>method = "radix"</code> for deterministic, byte-wise C-locale key and hash ordering across platforms and locales (#1).</li>
+<li>Documented the 15-digit coordinate precision contract and stability guarantees for <code><a href="../reference/get_tiger_mosquito_feature_hashes.html">get_tiger_mosquito_feature_hashes()</a></code> and <code><a href="../reference/get_tiger_mosquito_dataset_hash.html">get_tiger_mosquito_dataset_hash()</a></code> (#2).</li>
+<li>Added helpers to extract source metadata and compute canonical hashes for tiger mosquito GeoJSON data.</li>
+<li>Initial CRAN submission.</li>
 </ul></div>
   </main></div>
 

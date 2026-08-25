@@ -65,6 +65,21 @@ ordering and excluding archive-added fields.</p>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A character vector of SHA-256 hashes, one per feature.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Canonical feature hashing follows these normalization rules:</p><ul><li><p><strong>Radix key ordering:</strong> Object keys are sorted using
+<code>order(..., method = "radix")</code> to ensure byte-wise (C-locale)
+deterministic ordering regardless of session <code>LC_COLLATE</code> settings.</p></li>
+<li><p><strong>15-digit coordinate precision:</strong> Geometry coordinates are
+serialized with <code>digits = 15</code>, preserving IEEE-754 double precision
+for stable coordinate representation across platforms while absorbing
+minor floating-point printing artifacts across snapshots.</p></li>
+<li><p><strong>Excluded metadata:</strong> Archive-added and metadata attributes
+(<code>feature_hash</code>, <code>source_url</code>,
+<code>source_official_update_date</code>, <code>fetched_at</code>,
+<code>data_canonical_sha256</code>, and
+<code>previous_data_canonical_sha256</code>) are removed prior to hashing.</p></li>
+</ul></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

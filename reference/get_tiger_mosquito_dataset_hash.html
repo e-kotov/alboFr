@@ -65,6 +65,13 @@ feature order, whitespace, and JSON formatting changes.</p>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A SHA-256 hash as a character vector of length 1.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Individual feature SHA-256 hashes are computed (using 15-digit coordinate
+precision and radix-sorted properties) and then sorted in byte-wise order
+using <code>sort(..., method = "radix")</code>. A SHA-256 digest is then computed over
+the resulting canonical FeatureCollection structure.</p>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
