@@ -16,3 +16,20 @@ A character vector of SHA-256 hashes, one per feature.
 Compute one SHA-256 hash per GeoJSON feature after normalising JSON object
 ordering and excluding archive-added fields.
 }
+\details{
+Canonical feature hashing follows these normalization rules:
+\itemize{
+\item \strong{Radix key ordering:} Object keys are sorted using
+\code{order(..., method = "radix")} to ensure byte-wise (C-locale)
+deterministic ordering regardless of session \code{LC_COLLATE} settings.
+\item \strong{15-digit coordinate precision:} Geometry coordinates are
+serialized with \code{digits = 15}, preserving IEEE-754 double precision
+for stable coordinate representation across platforms while absorbing
+minor floating-point printing artifacts across snapshots.
+\item \strong{Excluded metadata:} Archive-added and metadata attributes
+(\code{feature_hash}, \code{source_url},
+\code{source_official_update_date}, \code{fetched_at},
+\code{data_canonical_sha256}, and
+\code{previous_data_canonical_sha256}) are removed prior to hashing.
+}
+}
