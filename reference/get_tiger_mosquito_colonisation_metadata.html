@@ -50,15 +50,57 @@ date displayed on the page when it can be parsed.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_tiger_mosquito_colonisation_metadata</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_tiger_mosquito_colonisation_metadata</span><span class="op">(</span></span>
+<span>  page <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  timeout <span class="op">=</span> <span class="fl">60</span>,</span>
+<span>  max_retries <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>  retry_delay <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  user_agent <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-page">page<a class="anchor" aria-label="anchor" href="#arg-page"></a></dt>
+<dd><p>Optional pre-fetched HTML page source code (as a character vector of lines or a single string). If <code>NULL</code> (the default), the page will be downloaded automatically.</p></dd>
+
+
+<dt id="arg-timeout">timeout<a class="anchor" aria-label="anchor" href="#arg-timeout"></a></dt>
+<dd><p>Connection timeout in seconds when downloading the page. Default is <code>60</code>.</p></dd>
+
+
+<dt id="arg-max-retries">max_retries<a class="anchor" aria-label="anchor" href="#arg-max-retries"></a></dt>
+<dd><p>Maximum number of download attempts. Default is <code>3</code>.</p></dd>
+
+
+<dt id="arg-retry-delay">retry_delay<a class="anchor" aria-label="anchor" href="#arg-retry-delay"></a></dt>
+<dd><p>Base delay in seconds between retries (exponential backoff with jitter). Default is <code>5</code>.</p></dd>
+
+
+<dt id="arg-user-agent">user_agent<a class="anchor" aria-label="anchor" href="#arg-user-agent"></a></dt>
+<dd><p>Custom User-Agent header string. Defaults to <code>alboFr/&lt;version&gt; (R &lt;version&gt;; &lt;platform&gt;)</code>.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named list with <code>source_url</code>, <code>source_official_update_date</code>, and
 <code>fetched_at</code>.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="co"># Fetch metadata directly</span></span></span>
+<span class="r-in"><span><span class="va">meta</span> <span class="op">&lt;-</span> <span class="fu">get_tiger_mosquito_colonisation_metadata</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Reuse a pre-fetched page</span></span></span>
+<span class="r-in"><span><span class="va">page_html</span> <span class="op">&lt;-</span> <span class="fu"><a href="fetch_tiger_mosquito_page.html">fetch_tiger_mosquito_page</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">meta</span> <span class="op">&lt;-</span> <span class="fu">get_tiger_mosquito_colonisation_metadata</span><span class="op">(</span>page <span class="op">=</span> <span class="va">page_html</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

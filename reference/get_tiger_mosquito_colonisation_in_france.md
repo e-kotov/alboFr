@@ -7,7 +7,14 @@ map at
 ## Usage
 
 ``` r
-get_tiger_mosquito_colonisation_in_france(output = c("sf", "geojson"))
+get_tiger_mosquito_colonisation_in_france(
+  output = c("sf", "geojson"),
+  page = NULL,
+  timeout = 60,
+  max_retries = 3,
+  retry_delay = 5,
+  user_agent = NULL
+)
 ```
 
 ## Arguments
@@ -15,6 +22,31 @@ get_tiger_mosquito_colonisation_in_france(output = c("sf", "geojson"))
 - output:
 
   The output format. Can be either `"sf"` or `"geojson"`.
+
+- page:
+
+  Optional pre-fetched HTML page source code (as a character vector of
+  lines or a single string). If `NULL` (the default), the page will be
+  downloaded automatically.
+
+- timeout:
+
+  Connection timeout in seconds when downloading the page. Default is
+  `60`.
+
+- max_retries:
+
+  Maximum number of download attempts. Default is `3`.
+
+- retry_delay:
+
+  Base delay in seconds between retries (exponential backoff with
+  jitter). Default is `5`.
+
+- user_agent:
+
+  Custom User-Agent header string. Defaults to
+  `alboFr/<version> (R <version>; <platform>)`.
 
 ## Value
 
@@ -30,22 +62,27 @@ file. See examples.
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # \dontrun{
 # get the latest data in `sf`
 x <- get_tiger_mosquito_colonisation_in_france(output = "sf")
 
 # save the data to GeoPackage file with `sf`
-if(interactive()) {
-library(sf)
-st_write(x, "tiger_mosquito_colonisation_in_france.gpkg")
+if (interactive()) {
+  library(sf)
+  st_write(x, "tiger_mosquito_colonisation_in_france.gpkg")
 }
-# }
+
+# fetch once and reuse page for both data and metadata
+page_html <- fetch_tiger_mosquito_page()
+x_sf <- get_tiger_mosquito_colonisation_in_france(output = "sf", page = page_html)
+x_meta <- get_tiger_mosquito_colonisation_metadata(page = page_html)
 
 # get the latest data in `geojson`
 x <- get_tiger_mosquito_colonisation_in_france(output = "geojson")
 
 # save the data to text file
-if(interactive()) {
-writeLines(x, "tiger_mosquito_colonisation_in_france.geojson")
+if (interactive()) {
+  writeLines(x, "tiger_mosquito_colonisation_in_france.geojson")
 }
+} # }
 ```

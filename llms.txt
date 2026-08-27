@@ -134,6 +134,8 @@ BibTeX:
 
 ## All functions
 
+- [`fetch_tiger_mosquito_page()`](https://e-kotov.github.io/alboFr/reference/fetch_tiger_mosquito_page.md)
+  : Fetch raw HTML page from the ANSES tiger mosquito colonisation map
 - [`get_tiger_mosquito_colonisation_in_france()`](https://e-kotov.github.io/alboFr/reference/get_tiger_mosquito_colonisation_in_france.md)
   : Get latest tiger mosquito colonisation data in France from the
   online map
