@@ -6,14 +6,50 @@ source_url_tiger_mosquito <- "https://signalement-moustique.anses.fr/signalement
 #' Fetch metadata from the ANSES online map page, including the official update
 #' date displayed on the page when it can be parsed.
 #'
+#' @param page Optional pre-fetched HTML page source code (as a character vector of lines or a single string). If `NULL` (the default), the page will be downloaded automatically.
+#' @param timeout Connection timeout in seconds when downloading the page. Default is `60`.
+#' @param max_retries Maximum number of download attempts. Default is `3`.
+#' @param retry_delay Base delay in seconds between retries (exponential backoff with jitter). Default is `5`.
+#' @param user_agent Custom User-Agent header string. Defaults to `alboFr/<version> (R <version>; <platform>)`.
+#'
 #' @return A named list with `source_url`, `source_official_update_date`, and
 #' `fetched_at`.
 #' @export
-get_tiger_mosquito_colonisation_metadata <- function() {
-  page <- paste(readLines(source_url_tiger_mosquito, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+#'
+#' @examples
+#' \dontrun{
+#' # Fetch metadata directly
+#' meta <- get_tiger_mosquito_colonisation_metadata()
+#'
+#' # Reuse a pre-fetched page
+#' page_html <- fetch_tiger_mosquito_page()
+#' meta <- get_tiger_mosquito_colonisation_metadata(page = page_html)
+#' }
+get_tiger_mosquito_colonisation_metadata <- function(
+  page = NULL,
+  timeout = 60,
+  max_retries = 3,
+  retry_delay = 5,
+  user_agent = NULL
+) {
+  if (is.null(page)) {
+    page_content <- fetch_tiger_mosquito_page(
+      url = source_url_tiger_mosquito,
+      timeout = timeout,
+      max_retries = max_retries,
+      retry_delay = retry_delay,
+      user_agent = user_agent
+    )
+  } else {
+    if (!is.character(page) || length(page) == 0) {
+      rlang::abort("`page` must be a character string or character vector containing HTML page source")
+    }
+    page_content <- paste(page, collapse = "\n")
+  }
+
   list(
     source_url = source_url_tiger_mosquito,
-    source_official_update_date = parse_tiger_mosquito_update_date(page),
+    source_official_update_date = parse_tiger_mosquito_update_date(page_content),
     fetched_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
   )
 }

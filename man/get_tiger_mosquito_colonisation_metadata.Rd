@@ -4,7 +4,24 @@
 \alias{get_tiger_mosquito_colonisation_metadata}
 \title{Get source metadata for tiger mosquito colonisation data}
 \usage{
-get_tiger_mosquito_colonisation_metadata()
+get_tiger_mosquito_colonisation_metadata(
+  page = NULL,
+  timeout = 60,
+  max_retries = 3,
+  retry_delay = 5,
+  user_agent = NULL
+)
+}
+\arguments{
+\item{page}{Optional pre-fetched HTML page source code (as a character vector of lines or a single string). If \code{NULL} (the default), the page will be downloaded automatically.}
+
+\item{timeout}{Connection timeout in seconds when downloading the page. Default is \code{60}.}
+
+\item{max_retries}{Maximum number of download attempts. Default is \code{3}.}
+
+\item{retry_delay}{Base delay in seconds between retries (exponential backoff with jitter). Default is \code{5}.}
+
+\item{user_agent}{Custom User-Agent header string. Defaults to \verb{alboFr/<version> (R <version>; <platform>)}.}
 }
 \value{
 A named list with \code{source_url}, \code{source_official_update_date}, and
@@ -13,4 +30,14 @@ A named list with \code{source_url}, \code{source_official_update_date}, and
 \description{
 Fetch metadata from the ANSES online map page, including the official update
 date displayed on the page when it can be parsed.
+}
+\examples{
+\dontrun{
+# Fetch metadata directly
+meta <- get_tiger_mosquito_colonisation_metadata()
+
+# Reuse a pre-fetched page
+page_html <- fetch_tiger_mosquito_page()
+meta <- get_tiger_mosquito_colonisation_metadata(page = page_html)
+}
 }

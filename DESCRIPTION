@@ -9,6 +9,7 @@ Description: Get French Data on Tiger Mosquito (Aedes Albopictus)
     <https://signalement-moustique.anses.fr/signalement_albopictus/colonisees>.
 License: MIT + file LICENSE
 Imports: 
+    curl,
     digest,
     jsonlite,
     RcppSimdJson,

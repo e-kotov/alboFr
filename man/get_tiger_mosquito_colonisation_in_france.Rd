@@ -4,10 +4,27 @@
 \alias{get_tiger_mosquito_colonisation_in_france}
 \title{Get latest tiger mosquito colonisation data in France from the online map}
 \usage{
-get_tiger_mosquito_colonisation_in_france(output = c("sf", "geojson"))
+get_tiger_mosquito_colonisation_in_france(
+  output = c("sf", "geojson"),
+  page = NULL,
+  timeout = 60,
+  max_retries = 3,
+  retry_delay = 5,
+  user_agent = NULL
+)
 }
 \arguments{
 \item{output}{The output format. Can be either \code{"sf"} or \code{"geojson"}.}
+
+\item{page}{Optional pre-fetched HTML page source code (as a character vector of lines or a single string). If \code{NULL} (the default), the page will be downloaded automatically.}
+
+\item{timeout}{Connection timeout in seconds when downloading the page. Default is \code{60}.}
+
+\item{max_retries}{Maximum number of download attempts. Default is \code{3}.}
+
+\item{retry_delay}{Base delay in seconds between retries (exponential backoff with jitter). Default is \code{5}.}
+
+\item{user_agent}{Custom User-Agent header string. Defaults to \verb{alboFr/<version> (R <version>; <platform>)}.}
 }
 \value{
 If \code{output = "sf"}, an \code{sf} object with the tiger mosquito colonisation data in France. All polygons that exist on the map are covering the territories where the tiger mosquito (Aedes Albopictus) has alreadt been detected in France.
@@ -17,23 +34,28 @@ If \code{output = "geojson"}, a \code{GeoJSON} in a \code{character} vector with
 Get latest tiger mosquito colonisation data in France from the online map at \url{https://signalement-moustique.anses.fr/signalement_albopictus/colonisees}.
 }
 \examples{
-\donttest{
+\dontrun{
 # get the latest data in `sf`
 x <- get_tiger_mosquito_colonisation_in_france(output = "sf")
 
 # save the data to GeoPackage file with `sf`
-if(interactive()) {
-library(sf)
-st_write(x, "tiger_mosquito_colonisation_in_france.gpkg")
+if (interactive()) {
+  library(sf)
+  st_write(x, "tiger_mosquito_colonisation_in_france.gpkg")
 }
-}
+
+# fetch once and reuse page for both data and metadata
+page_html <- fetch_tiger_mosquito_page()
+x_sf <- get_tiger_mosquito_colonisation_in_france(output = "sf", page = page_html)
+x_meta <- get_tiger_mosquito_colonisation_metadata(page = page_html)
 
 # get the latest data in `geojson`
 x <- get_tiger_mosquito_colonisation_in_france(output = "geojson")
 
 # save the data to text file
-if(interactive()) {
-writeLines(x, "tiger_mosquito_colonisation_in_france.geojson")
+if (interactive()) {
+  writeLines(x, "tiger_mosquito_colonisation_in_france.geojson")
+}
 }
 
 }
